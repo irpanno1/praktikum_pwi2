@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends Model
 {
@@ -14,6 +15,14 @@ class Product extends Model
         'stock_product',
         'price_product',
         'desc_product',
-        'id_category'
+        'id_category',
     ];
+
+    /**
+     * Relasi Many-to-One: Setiap produk dimiliki oleh satu kategori produk.
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(CategoryProduct::class, 'id_category', 'id_category');
+    }
 }
